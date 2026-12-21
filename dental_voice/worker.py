@@ -77,7 +77,13 @@ async def entrypoint(ctx: agents.JobContext):
             avatar_config = {
                 "api_key": anam_key,
                 "persona_config": anam.PersonaConfig(
-                    name=PRESENTER_NAMES[gender], avatarId=avatar_id
+                    name=PRESENTER_NAMES[gender],
+                    avatarId=avatar_id,
+                    avatarModel="cara-4",
+                    directorNotes=anam.DirectorNotes(
+                        presetStyle="warm",
+                        expressivity=0.6,
+                    ),
                 ),
             }
             async with asyncio.timeout(45):
